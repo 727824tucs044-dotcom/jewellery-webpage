@@ -28,61 +28,121 @@
     </header>
 
     <div class="section-padding" style="margin-top: 80px;">
-        <h1 class="section-title">Get in Touch</h1>
+        <h1 class="section-title fade-up">Get in Touch</h1>
+        <p style="text-align: center; color: var(--text-muted); max-width: 600px; margin: -40px auto 60px; font-size: 1.1rem;" class="fade-up">
+            Whether you have a question about our collections, need assistance with an order, or wish to schedule a private viewing, our concierge team is here to help.
+        </p>
         
         <div class="contact-layout">
-            <div>
-                <h2 style="font-size: 2rem; margin-bottom: 20px; color: var(--primary-gold);">Visit Our Boutique</h2>
-                <p style="color: var(--text-muted); margin-bottom: 10px;">
-                    <strong>Address:</strong><br>
-                    123 Luxury Avenue, Suite 500<br>
-                    New York, NY 10001
-                </p>
-                <p style="color: var(--text-muted); margin-bottom: 10px;">
-                    <strong>Phone:</strong><br>
-                    +1 (555) 123-4567
-                </p>
-                <p style="color: var(--text-muted); margin-bottom: 30px;">
-                    <strong>Email:</strong><br>
-                    concierge@aurajewellery.com
-                </p>
+            <div class="fade-up">
+                <h2 style="font-size: 2rem; margin-bottom: 30px; color: var(--primary-gold);">Contact Information</h2>
                 
-                <h3 style="margin-bottom: 15px;">Opening Hours</h3>
-                <p style="color: var(--text-muted);">
-                    Monday - Friday: 10:00 AM - 7:00 PM<br>
-                    Saturday: 11:00 AM - 6:00 PM<br>
-                    Sunday: Closed
-                </p>
+                <div class="contact-icon-text">
+                    <div class="icon">📍</div>
+                    <div>
+                        <h4 style="margin-bottom: 5px; font-size: 1.1rem;">Flagship Boutique</h4>
+                        <p style="color: var(--text-muted);">123 Luxury Avenue, Suite 500<br>New York, NY 10001</p>
+                    </div>
+                </div>
+                
+                <div class="contact-icon-text">
+                    <div class="icon">📞</div>
+                    <div>
+                        <h4 style="margin-bottom: 5px; font-size: 1.1rem;">Phone</h4>
+                        <p style="color: var(--text-muted);">+1 (555) 123-4567<br>Mon-Fri, 10am-7pm EST</p>
+                    </div>
+                </div>
+                
+                <div class="contact-icon-text">
+                    <div class="icon">✉️</div>
+                    <div>
+                        <h4 style="margin-bottom: 5px; font-size: 1.1rem;">Email</h4>
+                        <p style="color: var(--text-muted);">concierge@aurajewellery.com</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px; border-radius: 12px; overflow: hidden; height: 250px; background: #222; display: flex; align-items: center; justify-content: center;">
+                    <!-- Map Placeholder -->
+                    <p style="color: var(--text-muted);">[ Interactive Google Map Integration ]</p>
+                </div>
             </div>
             
-            <div style="background: var(--glass-bg); padding: 40px; border-radius: 12px; border: 1px solid var(--glass-border);">
+            <div class="contact-info-card fade-up" style="transition-delay: 0.2s;">
+                <h2 style="font-size: 2rem; margin-bottom: 30px;">Send a Message</h2>
                 <form onsubmit="event.preventDefault(); alert('Thank you for reaching out! Our concierge will contact you shortly.');">
-                    <div class="form-group">
-                        <label for="name">Full Name</label>
-                        <input type="text" id="name" required>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="fname">First Name</label>
+                            <input type="text" id="fname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lname">Last Name</label>
+                            <input type="text" id="lname" required>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label for="email">Email Address</label>
                         <input type="email" id="email" required>
                     </div>
                     <div class="form-group">
-                        <label for="message">Message</label>
+                        <label for="subject">Subject</label>
+                        <select id="subject" style="width: 100%; padding: 18px; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); color: white; border-radius: 8px; outline: none; font-size: 1rem; appearance: none;">
+                            <option value="general" style="color: #000;">General Inquiry</option>
+                            <option value="order" style="color: #000;">Order Status</option>
+                            <option value="appointment" style="color: #000;">Book an Appointment</option>
+                            <option value="custom" style="color: #000;">Custom Design Request</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
                         <textarea id="message" rows="5" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; letter-spacing: 2px;">Submit Request</button>
                 </form>
             </div>
         </div>
     </div>
 
     <footer>
-        <div class="footer-content">
+        <div class="footer-content fade-up">
             <div class="footer-col">
                 <h3>Aura</h3>
-                <p style="color: var(--text-muted); font-size: 14px;">Redefining luxury with timeless pieces crafted to perfection.</p>
+                <p style="color: var(--text-muted); font-size: 14px; line-height: 1.8;">Redefining luxury with timeless pieces crafted to perfection. Discover the art of fine jewellery.</p>
+                <div class="social-links">
+                    <a href="#">IG</a>
+                    <a href="#">FB</a>
+                    <a href="#">PT</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3 style="font-size: 1.2rem;">Shop</h3>
+                <ul>
+                    <li><a href="shop.html">All Products</a></li>
+                    <li><a href="shop.html">Rings</a></li>
+                    <li><a href="shop.html">Necklaces</a></li>
+                    <li><a href="shop.html">Watches</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3 style="font-size: 1.2rem;">About</h3>
+                <ul>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="#">Craftsmanship</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3 style="font-size: 1.2rem;">Client Care</h3>
+                <ul>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Jewellery Care</a></li>
+                    <li><a href="#">Ring Sizing</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
             </div>
         </div>
-        <div class="copyright">
+        <div class="copyright fade-up">
             &copy; 2026 Aura Jewellery. All Rights Reserved.
         </div>
     </footer>

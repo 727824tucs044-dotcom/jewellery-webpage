@@ -8,6 +8,7 @@ const WHATSAPP_NUMBER = "1234567890"; // Placeholder
 document.addEventListener('DOMContentLoaded', () => {
     updateCartCount();
     setupNavigation();
+    setupScrollAnimations();
     
     // Page specific initializations
     if (document.getElementById('product-grid')) {
@@ -23,6 +24,18 @@ document.addEventListener('DOMContentLoaded', () => {
         renderCart();
     }
 });
+
+function setupScrollAnimations() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+}
 
 function updateCartCount() {
     const countElement = document.getElementById('cart-count');
@@ -80,7 +93,7 @@ function renderProducts(productsToRender) {
     
     productsToRender.forEach(product => {
         const card = document.createElement('div');
-        card.className = 'product-card';
+        card.className = 'product-card fade-up';
         card.innerHTML = `
             <a href="product.html?id=${product.id}" class="product-image">
                 <img src="${product.image}" alt="${product.name}">
@@ -97,6 +110,7 @@ function renderProducts(productsToRender) {
     });
 
     setup3DEffects();
+    setupScrollAnimations(); // Re-observe new elements
 }
 
 function setupFilters() {
@@ -151,10 +165,10 @@ function renderProductDetails() {
     }
     
     container.innerHTML = `
-        <div class="product-view-image" id="main-product-image">
+        <div class="product-view-image fade-up" id="main-product-image">
             <img src="${product.image}" alt="${product.name}">
         </div>
-        <div class="product-view-info">
+        <div class="product-view-info fade-up">
             <h1>${product.name}</h1>
             <p class="price">$${product.price.toFixed(2)}</p>
             <p>${product.description}</p>
@@ -187,6 +201,8 @@ function renderProductDetails() {
     imgContainer.addEventListener('mouseenter', () => {
         img.style.transition = 'transform 0.1s ease-out';
     });
+    
+    setupScrollAnimations();
 }
 
 // Cart Page Logic
@@ -197,12 +213,13 @@ function renderCart() {
     
     if (cart.length === 0) {
         container.innerHTML = `
-            <div class="section-title">Your Cart is Empty</div>
-            <p class="empty-cart-msg">Looks like you haven't added anything yet.</p>
-            <div style="text-align: center; margin-top: 30px;">
+            <div class="section-title fade-up">Your Cart is Empty</div>
+            <p class="empty-cart-msg fade-up">Looks like you haven't added anything yet.</p>
+            <div style="text-align: center; margin-top: 30px;" class="fade-up">
                 <a href="shop.html" class="btn btn-primary">Continue Shopping</a>
             </div>
         `;
+        setupScrollAnimations();
         return;
     }
     
@@ -223,7 +240,7 @@ function renderCart() {
             <td>$${item.price.toFixed(2)}</td>
             <td>${item.quantity}</td>
             <td>$${itemTotal.toFixed(2)}</td>
-            <td><button class="remove-btn" onclick="removeFromCart(${item.id})"><i class="fas fa-trash"></i> ✕</button></td>
+            <td><button class="remove-btn" onclick="removeFromCart(${item.id})">✕</button></td>
         `;
         tbody.appendChild(tr);
     });
@@ -265,7 +282,7 @@ function setup3DEffects() {
             const rotateX = ((y - centerY) / centerY) * -5;
             const rotateY = ((x - centerX) / centerX) * 5;
             
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-15px)`;
         });
         
         card.addEventListener('mouseleave', () => {

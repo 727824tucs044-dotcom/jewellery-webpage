@@ -30,6 +30,38 @@ const products = [
         price: 5500.00,
         image: "assets/images/bracelet.jpg",
         description: "The ultimate symbol of luxury. This tennis bracelet features perfectly matched diamonds set in 18k yellow gold, offering unmatched brilliance."
+    },
+    {
+        id: 5,
+        name: "Obsidian Skeleton Watch",
+        category: "watches",
+        price: 8900.00,
+        image: "assets/images/watch.jpg",
+        description: "A masterclass in horology. This mechanical skeleton watch reveals its intricate inner workings, encased in surgical-grade stainless steel with dark rhodium plating."
+    },
+    {
+        id: 6,
+        name: "Vintage Heirloom Ring",
+        category: "rings",
+        price: 3100.00,
+        image: "assets/images/ring.jpg",
+        description: "An art-deco inspired vintage ring boasting a 2-carat center diamond flanked by intricate milgrain detailing and smaller accent stones."
+    },
+    {
+        id: 7,
+        name: "Luminous Diamond Choker",
+        category: "necklaces",
+        price: 6200.00,
+        image: "assets/images/necklace.jpg",
+        description: "A striking statement piece featuring over 10 carats of VS1 diamonds, designed to rest elegantly along the collarbone."
+    },
+    {
+        id: 8,
+        name: "Emerald Halo Studs",
+        category: "earrings",
+        price: 2750.00,
+        image: "assets/images/earrings.jpg",
+        description: "Elegant stud earrings featuring rich green emeralds surrounded by a delicate halo of pave diamonds, perfect for everyday luxury."
     }
 ];
 
