@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Aura Jewellery</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/products.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Aura</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <a href="cart.html" class="cart-icon">
+                🛒 <span class="cart-count" id="cart-count">0</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="section-padding cart-container" id="cart-container">
+        <h1 class="section-title">Your Shopping Cart</h1>
+        
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+            <tbody id="cart-tbody">
+                <!-- Cart items will be injected here -->
+            </tbody>
+        </table>
+        
+        <div class="cart-summary">
+            <div class="summary-row total-row">
+                <span>Grand Total:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            
+            <button class="whatsapp-btn" onclick="orderViaWhatsApp()">Order via WhatsApp</button>
+            <p style="text-align: center; font-size: 12px; margin-top: 10px; color: var(--text-muted);">
+                Clicking this will generate a pre-filled WhatsApp message.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Aura</h3>
+                <p style="color: var(--text-muted); font-size: 14px;">Redefining luxury with timeless pieces crafted to perfection.</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Aura Jewellery. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

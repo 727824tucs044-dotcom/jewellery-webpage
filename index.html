@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Jewellery | Luxury Redefined</title>
+    <meta name="description" content="Discover premium luxury jewellery at Aura. Find the perfect diamond rings, necklaces, and earrings.">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/products.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Aura</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <a href="cart.html" class="cart-icon">
+                🛒 <span class="cart-count" id="cart-count">0</span>
+            </a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>Elegance in Every Detail</h1>
+            <p>Discover our exclusive collection of fine jewellery, crafted with passion and precision for those who appreciate true luxury.</p>
+            <a href="shop.html" class="btn btn-primary">Explore Collection</a>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="section-title">Featured Pieces</h2>
+        <div class="product-grid">
+            <!-- Featured Product 1 -->
+            <div class="product-card">
+                <a href="product.html?id=1" class="product-image">
+                    <img src="assets/images/ring.jpg" alt="Eternity Diamond Ring">
+                </a>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-title"><a href="product.html?id=1">Eternity Diamond Ring</a></h3>
+                        <p class="product-price">$2499.00</p>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart(1)">Add to Cart</button>
+                </div>
+            </div>
+            
+            <!-- Featured Product 2 -->
+            <div class="product-card">
+                <a href="product.html?id=2" class="product-image">
+                    <img src="assets/images/necklace.jpg" alt="Sapphire Tears Necklace">
+                </a>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-title"><a href="product.html?id=2">Sapphire Tears Necklace</a></h3>
+                        <p class="product-price">$3850.00</p>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart(2)">Add to Cart</button>
+                </div>
+            </div>
+            
+            <!-- Featured Product 3 -->
+            <div class="product-card">
+                <a href="product.html?id=3" class="product-image">
+                    <img src="assets/images/earrings.jpg" alt="Emerald Drop Earrings">
+                </a>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-title"><a href="product.html?id=3">Emerald Drop Earrings</a></h3>
+                        <p class="product-price">$4200.00</p>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart(3)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 60px;">
+            <a href="shop.html" class="btn">View All Collections</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Aura</h3>
+                <p style="color: var(--text-muted); font-size: 14px;">Redefining luxury with timeless pieces crafted to perfection.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Customer Care</h3>
+                <ul>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Jewellery Care</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Aura Jewellery. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
