@@ -62,14 +62,17 @@ function addToCart(productId) {
     // Simple visual feedback
     const btn = event.target;
     const originalText = btn.textContent;
-    btn.textContent = "Added!";
-    btn.style.backgroundColor = "var(--primary-gold)";
-    btn.style.color = "#000";
+    btn.textContent = "Added to Cart!";
+    btn.style.background = "var(--cl-gradient)";
+    btn.style.color = "white";
+    btn.style.borderColor = "transparent";
+    
     setTimeout(() => {
         btn.textContent = originalText;
-        btn.style.backgroundColor = "transparent";
-        btn.style.color = "var(--text-main)";
-    }, 1000);
+        btn.style.background = "";
+        btn.style.color = "";
+        btn.style.borderColor = "";
+    }, 1500);
 }
 
 function removeFromCart(productId) {
@@ -87,7 +90,7 @@ function renderProducts(productsToRender) {
     grid.innerHTML = '';
     
     if (productsToRender.length === 0) {
-        grid.innerHTML = '<p class="empty-cart-msg">No products found matching your criteria.</p>';
+        grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; padding: 50px 0; color: var(--text-light);">No products found matching your criteria.</p>';
         return;
     }
     
@@ -109,7 +112,6 @@ function renderProducts(productsToRender) {
         grid.appendChild(card);
     });
 
-    setup3DEffects();
     setupScrollAnimations(); // Re-observe new elements
 }
 
@@ -119,6 +121,19 @@ function setupFilters() {
     
     let currentCategory = 'all';
     let searchQuery = '';
+    
+    // Check URL parameters for category filters on load
+    const params = new URLSearchParams(window.location.search);
+    const catParam = params.get('cat');
+    if (catParam) {
+        currentCategory = catParam;
+        categoryBtns.forEach(b => {
+            b.classList.remove('active');
+            if (b.getAttribute('data-cat') === catParam) {
+                b.classList.add('active');
+            }
+        });
+    }
     
     const filterProducts = () => {
         let filtered = window.jewelleryProducts;
@@ -133,6 +148,9 @@ function setupFilters() {
         
         renderProducts(filtered);
     };
+    
+    // Initial filter if loaded with param
+    if (catParam) filterProducts();
     
     if(searchInput) {
         searchInput.addEventListener('input', (e) => {
@@ -160,7 +178,7 @@ function renderProductDetails() {
     const product = window.jewelleryProducts.find(p => p.id === id);
     
     if (!product) {
-        container.innerHTML = '<p class="empty-cart-msg">Product not found.</p>';
+        container.innerHTML = '<p style="text-align:center; padding: 50px 0;">Product not found.</p>';
         return;
     }
     
@@ -172,35 +190,9 @@ function renderProductDetails() {
             <h1>${product.name}</h1>
             <p class="price">$${product.price.toFixed(2)}</p>
             <p>${product.description}</p>
-            <button class="btn btn-primary" onclick="addToCart(${product.id})">Add to Cart</button>
+            <button class="btn btn-primary" style="width: 100%; padding: 15px;" onclick="addToCart(${product.id})">Add to Cart</button>
         </div>
     `;
-
-    // 3D effect for main image
-    const imgContainer = document.getElementById('main-product-image');
-    const img = imgContainer.querySelector('img');
-    
-    imgContainer.addEventListener('mousemove', (e) => {
-        const rect = imgContainer.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        
-        const rotateX = ((y - centerY) / centerY) * -15; 
-        const rotateY = ((x - centerX) / centerX) * 15;
-        
-        img.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
-    });
-    
-    imgContainer.addEventListener('mouseleave', () => {
-        img.style.transform = `rotateX(0) rotateY(0) scale(1)`;
-        img.style.transition = 'transform 0.5s ease';
-    });
-    
-    imgContainer.addEventListener('mouseenter', () => {
-        img.style.transition = 'transform 0.1s ease-out';
-    });
     
     setupScrollAnimations();
 }
@@ -214,8 +206,8 @@ function renderCart() {
     if (cart.length === 0) {
         container.innerHTML = `
             <div class="section-title fade-up">Your Cart is Empty</div>
-            <p class="empty-cart-msg fade-up">Looks like you haven't added anything yet.</p>
-            <div style="text-align: center; margin-top: 30px;" class="fade-up">
+            <p style="text-align:center; padding: 30px; color: var(--text-light);" class="fade-up">Looks like you haven't added anything yet.</p>
+            <div style="text-align: center; margin-top: 20px;" class="fade-up">
                 <a href="shop.html" class="btn btn-primary">Continue Shopping</a>
             </div>
         `;
@@ -235,11 +227,11 @@ function renderCart() {
         tr.innerHTML = `
             <td>
                 <img src="${item.image}" alt="${item.name}" class="cart-item-img">
-                ${item.name}
+                <span style="font-weight: 500;">${item.name}</span>
             </td>
             <td>$${item.price.toFixed(2)}</td>
             <td>${item.quantity}</td>
-            <td>$${itemTotal.toFixed(2)}</td>
+            <td style="font-weight: 600;">$${itemTotal.toFixed(2)}</td>
             <td><button class="remove-btn" onclick="removeFromCart(${item.id})">✕</button></td>
         `;
         tbody.appendChild(tr);
@@ -266,29 +258,6 @@ function orderViaWhatsApp() {
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
     
     window.open(whatsappUrl, '_blank');
-}
-
-// 3D hover effects for product cards in shop
-function setup3DEffects() {
-    const cards = document.querySelectorAll('.product-card');
-    cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            
-            const rotateX = ((y - centerY) / centerY) * -5;
-            const rotateY = ((x - centerX) / centerX) * 5;
-            
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-15px)`;
-        });
-        
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) translateY(0)`;
-        });
-    });
 }
 
 function setupNavigation() {

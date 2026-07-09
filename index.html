@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aura Jewellery | Luxury Redefined</title>
+    <title>Aura Jewellery | Fine Jewellery</title>
     <meta name="description" content="Discover premium luxury jewellery at Aura. Find the perfect diamond rings, necklaces, and earrings.">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/products.js" defer></script>
@@ -12,7 +12,7 @@
 <body>
 
     <header>
-        <a href="index.html" class="logo">Aura</a>
+        <a href="index.html" class="logo">Aura.</a>
         <nav>
             <ul>
                 <li><a href="index.html" class="active">Home</a></li>
@@ -28,42 +28,62 @@
         </div>
     </header>
 
-    <section class="hero">
-        <div class="hero-bg"></div>
+    <section class="hero fade-up visible">
         <div class="hero-content">
-            <h1>Elegance in Every Detail</h1>
-            <p>Discover our exclusive collection of fine jewellery, crafted with passion and precision for those who appreciate true luxury.</p>
-            <a href="shop.html" class="btn btn-primary">Explore Collection</a>
+            <h1>Crafted for<br><span>Everyday Elegance</span></h1>
+            <p>Discover our new collection of modern, minimal, and timeless pieces designed to celebrate you.</p>
+            <a href="shop.html" class="btn btn-primary">Shop The Collection</a>
+        </div>
+        <div class="hero-image-container">
+            <img src="assets/images/hero.jpg" alt="Aura Collection">
         </div>
     </section>
 
     <!-- Trust Badges -->
     <section class="trust-badges fade-up">
         <div class="badge">
-            <div class="badge-icon">✈️</div>
-            <h4>Free Global Shipping</h4>
-            <p>On all orders over $500</p>
+            <div class="badge-icon">🚚</div>
+            <h4>Free Shipping</h4>
+            <p>Across the country</p>
         </div>
         <div class="badge">
             <div class="badge-icon">💎</div>
-            <h4>Certified Diamonds</h4>
-            <p>GIA graded stones</p>
+            <h4>100% Certified</h4>
+            <p>Authentic diamonds</p>
         </div>
         <div class="badge">
-            <div class="badge-icon">🔒</div>
-            <h4>Secure Payments</h4>
-            <p>256-bit encryption</p>
+            <div class="badge-icon">🔄</div>
+            <h4>15-Day Returns</h4>
+            <p>No questions asked</p>
         </div>
-        <div class="badge">
-            <div class="badge-icon">✨</div>
-            <h4>Lifetime Warranty</h4>
-            <p>Guaranteed perfection</p>
+    </section>
+
+    <!-- Category Bubbles -->
+    <section class="categories-section fade-up">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="category-bubbles">
+            <div class="bubble" onclick="window.location.href='shop.html?cat=rings'">
+                <div class="bubble-img"><img src="assets/images/ring.jpg" alt="Rings"></div>
+                <span>Rings</span>
+            </div>
+            <div class="bubble" onclick="window.location.href='shop.html?cat=necklaces'">
+                <div class="bubble-img"><img src="assets/images/necklace.jpg" alt="Necklaces"></div>
+                <span>Necklaces</span>
+            </div>
+            <div class="bubble" onclick="window.location.href='shop.html?cat=earrings'">
+                <div class="bubble-img"><img src="assets/images/earrings.jpg" alt="Earrings"></div>
+                <span>Earrings</span>
+            </div>
+            <div class="bubble" onclick="window.location.href='shop.html?cat=bracelets'">
+                <div class="bubble-img"><img src="assets/images/bracelet.jpg" alt="Bracelets"></div>
+                <span>Bracelets</span>
+            </div>
         </div>
     </section>
 
     <!-- Featured Products -->
     <section class="section-padding">
-        <h2 class="section-title fade-up">Featured Pieces</h2>
+        <h2 class="section-title fade-up">Bestsellers</h2>
         <div class="product-grid">
             <!-- Featured Product 1 -->
             <div class="product-card fade-up">
@@ -81,74 +101,57 @@
             
             <!-- Featured Product 2 -->
             <div class="product-card fade-up" style="transition-delay: 0.1s;">
-                <a href="product.html?id=5" class="product-image">
-                    <img src="assets/images/watch.jpg" alt="Obsidian Skeleton Watch">
+                <a href="product.html?id=8" class="product-image">
+                    <img src="assets/images/earrings.jpg" alt="Emerald Halo Studs">
                 </a>
                 <div class="product-info">
                     <div>
-                        <h3 class="product-title"><a href="product.html?id=5">Obsidian Skeleton Watch</a></h3>
-                        <p class="product-price">$8900.00</p>
+                        <h3 class="product-title"><a href="product.html?id=8">Emerald Halo Studs</a></h3>
+                        <p class="product-price">$2750.00</p>
                     </div>
-                    <button class="add-to-cart" onclick="addToCart(5)">Add to Cart</button>
+                    <button class="add-to-cart" onclick="addToCart(8)">Add to Cart</button>
                 </div>
             </div>
             
             <!-- Featured Product 3 -->
             <div class="product-card fade-up" style="transition-delay: 0.2s;">
-                <a href="product.html?id=3" class="product-image">
-                    <img src="assets/images/earrings.jpg" alt="Emerald Drop Earrings">
+                <a href="product.html?id=7" class="product-image">
+                    <img src="assets/images/necklace.jpg" alt="Luminous Diamond Choker">
                 </a>
                 <div class="product-info">
                     <div>
-                        <h3 class="product-title"><a href="product.html?id=3">Emerald Drop Earrings</a></h3>
-                        <p class="product-price">$4200.00</p>
+                        <h3 class="product-title"><a href="product.html?id=7">Luminous Diamond Choker</a></h3>
+                        <p class="product-price">$6200.00</p>
                     </div>
-                    <button class="add-to-cart" onclick="addToCart(3)">Add to Cart</button>
+                    <button class="add-to-cart" onclick="addToCart(7)">Add to Cart</button>
+                </div>
+            </div>
+            
+             <!-- Featured Product 4 -->
+             <div class="product-card fade-up" style="transition-delay: 0.3s;">
+                <a href="product.html?id=4" class="product-image">
+                    <img src="assets/images/bracelet.jpg" alt="Diamond Tennis Bracelet">
+                </a>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-title"><a href="product.html?id=4">Diamond Tennis Bracelet</a></h3>
+                        <p class="product-price">$5500.00</p>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart(4)">Add to Cart</button>
                 </div>
             </div>
         </div>
         
-        <div style="text-align: center; margin-top: 80px;" class="fade-up">
-            <a href="shop.html" class="btn">View Entire Catalog</a>
+        <div style="text-align: center; margin-top: 50px;" class="fade-up">
+            <a href="shop.html" class="btn btn-outline">View All Designs</a>
         </div>
-    </section>
-
-    <!-- Collections Split -->
-    <section class="section-padding" style="background: rgba(10,10,10,0.5);">
-        <h2 class="section-title fade-up">Curated Collections</h2>
-        <div class="collections-grid">
-            <div class="collection-box fade-up">
-                <img src="assets/images/necklace.jpg" alt="Bridal Collection">
-                <div class="collection-content">
-                    <h3>The Bridal Edit</h3>
-                    <a href="shop.html" class="btn">Shop Now</a>
-                </div>
-            </div>
-            <div class="collection-box fade-up" style="transition-delay: 0.2s;">
-                <img src="assets/images/bracelet.jpg" alt="Everyday Luxury">
-                <div class="collection-content">
-                    <h3>Everyday Luxury</h3>
-                    <a href="shop.html" class="btn">Discover</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Newsletter -->
-    <section class="newsletter-section fade-up">
-        <h2>Join the Inner Circle</h2>
-        <p>Subscribe to receive exclusive offers, early access to new collections, and styling tips.</p>
-        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
-            <input type="email" placeholder="Enter your email address" required>
-            <button type="submit" class="btn btn-primary">Subscribe</button>
-        </form>
     </section>
 
     <footer>
         <div class="footer-content fade-up">
             <div class="footer-col">
-                <h3>Aura</h3>
-                <p style="color: var(--text-muted); font-size: 14px; line-height: 1.8;">Redefining luxury with timeless pieces crafted to perfection. Discover the art of fine jewellery.</p>
+                <h3 class="logo">Aura.</h3>
+                <p style="color: var(--text-light); font-size: 13px; line-height: 1.6; margin-top:-10px;">Making everyday luxury accessible and beautiful.</p>
                 <div class="social-links">
                     <a href="#">IG</a>
                     <a href="#">FB</a>
@@ -156,30 +159,30 @@
                 </div>
             </div>
             <div class="footer-col">
-                <h3 style="font-size: 1.2rem;">Shop</h3>
+                <h3>Shop</h3>
                 <ul>
-                    <li><a href="shop.html">All Products</a></li>
+                    <li><a href="shop.html">All Jewellery</a></li>
                     <li><a href="shop.html">Rings</a></li>
                     <li><a href="shop.html">Necklaces</a></li>
-                    <li><a href="shop.html">Watches</a></li>
+                    <li><a href="shop.html">Gifts</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h3 style="font-size: 1.2rem;">About</h3>
+                <h3>Aura</h3>
                 <ul>
-                    <li><a href="about.html">Our Story</a></li>
-                    <li><a href="#">Craftsmanship</a></li>
-                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Our Promise</a></li>
+                    <li><a href="#">Store Locator</a></li>
                     <li><a href="contact.html">Contact Us</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h3 style="font-size: 1.2rem;">Client Care</h3>
+                <h3>Support</h3>
                 <ul>
-                    <li><a href="#">Shipping & Returns</a></li>
-                    <li><a href="#">Jewellery Care</a></li>
-                    <li><a href="#">Ring Sizing</a></li>
-                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">FAQs</a></li>
                 </ul>
             </div>
         </div>

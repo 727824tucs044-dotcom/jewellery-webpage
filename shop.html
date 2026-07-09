@@ -12,7 +12,7 @@
 <body>
 
     <header>
-        <a href="index.html" class="logo">Aura</a>
+        <a href="index.html" class="logo">Aura.</a>
         <nav>
             <ul>
                 <li><a href="index.html">Home</a></li>
@@ -28,21 +28,22 @@
         </div>
     </header>
 
-    <div style="height: 100px;"></div> <!-- Spacer for fixed header -->
+    <div style="height: 80px;"></div> <!-- Spacer for fixed header -->
 
     <section class="section-padding" style="padding-top: 40px;">
-        <h1 class="section-title">Our Collections</h1>
+        <h1 class="section-title">All Jewellery</h1>
         
-        <div class="filters">
+        <div class="filters fade-up visible">
             <div class="category-filter">
                 <button class="cat-btn active" data-cat="all">All</button>
                 <button class="cat-btn" data-cat="rings">Rings</button>
                 <button class="cat-btn" data-cat="necklaces">Necklaces</button>
                 <button class="cat-btn" data-cat="earrings">Earrings</button>
                 <button class="cat-btn" data-cat="bracelets">Bracelets</button>
+                <button class="cat-btn" data-cat="watches">Watches</button>
             </div>
             
-            <input type="text" id="search-input" class="search-bar" placeholder="Search for luxury...">
+            <input type="text" id="search-input" class="search-bar" placeholder="Search by name...">
         </div>
 
         <div class="product-grid" id="product-grid">
@@ -51,21 +52,45 @@
     </section>
 
     <footer>
-        <div class="footer-content">
+        <div class="footer-content fade-up">
             <div class="footer-col">
-                <h3>Aura</h3>
-                <p style="color: var(--text-muted); font-size: 14px;">Redefining luxury with timeless pieces crafted to perfection.</p>
+                <h3 class="logo">Aura.</h3>
+                <p style="color: var(--text-light); font-size: 13px; line-height: 1.6; margin-top:-10px;">Making everyday luxury accessible and beautiful.</p>
+                <div class="social-links">
+                    <a href="#">IG</a>
+                    <a href="#">FB</a>
+                    <a href="#">PT</a>
+                </div>
             </div>
             <div class="footer-col">
-                <h3>Quick Links</h3>
+                <h3>Shop</h3>
                 <ul>
-                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="shop.html">All Jewellery</a></li>
+                    <li><a href="shop.html">Rings</a></li>
+                    <li><a href="shop.html">Necklaces</a></li>
+                    <li><a href="shop.html">Gifts</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Aura</h3>
+                <ul>
                     <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Our Promise</a></li>
+                    <li><a href="#">Store Locator</a></li>
                     <li><a href="contact.html">Contact Us</a></li>
                 </ul>
             </div>
+            <div class="footer-col">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
         </div>
-        <div class="copyright">
+        <div class="copyright fade-up">
             &copy; 2026 Aura Jewellery. All Rights Reserved.
         </div>
     </footer>
